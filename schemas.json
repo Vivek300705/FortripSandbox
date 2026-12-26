@@ -1,0 +1,591 @@
+{
+ "search": {
+  "type": "object",
+  "properties": {
+   "destination": {
+    "oneOf": [
+     {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "const": "place_name"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+       },
+       "countryCode": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       },
+       "radiusMeters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 80000
+       }
+      },
+      "required": [
+       "kind",
+       "name",
+       "countryCode"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "const": "place"
+       },
+       "placeId": {
+        "type": "string",
+        "pattern": "^plc_[0-9A-Za-z]+$"
+       },
+       "radiusMeters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 80000
+       }
+      },
+      "required": [
+       "kind",
+       "placeId"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "const": "point"
+       },
+       "location": {
+        "type": "object",
+        "properties": {
+         "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+         },
+         "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+         }
+        },
+        "required": [
+         "lat",
+         "lng"
+        ],
+        "additionalProperties": false
+       },
+       "radiusMeters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 80000
+       }
+      },
+      "required": [
+       "kind",
+       "location"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "const": "country"
+       },
+       "countryCode": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       }
+      },
+      "required": [
+       "kind",
+       "countryCode"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "const": "locality"
+       },
+       "placeId": {
+        "type": "string",
+        "pattern": "^plc_[0-9A-Za-z]+$"
+       },
+       "radiusMeters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 80000
+       }
+      },
+      "required": [
+       "kind",
+       "placeId"
+      ],
+      "additionalProperties": false
+     }
+    ]
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 128
+   },
+   "stay": {
+    "type": "object",
+    "properties": {
+     "checkIn": {
+      "type": "string"
+     },
+     "checkOut": {
+      "type": "string"
+     },
+     "rooms": {
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "adults": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 8
+        },
+        "childrenAges": {
+         "maxItems": 4,
+         "type": "array",
+         "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 17
+         }
+        }
+       },
+       "required": [
+        "adults",
+        "childrenAges"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "checkIn",
+     "checkOut",
+     "rooms"
+    ],
+    "additionalProperties": false
+   },
+   "pricing": {
+    "type": "string",
+    "enum": [
+     "indicative",
+     "none"
+    ]
+   },
+   "filters": {
+    "type": "object",
+    "properties": {
+     "stars": {
+      "type": "object",
+      "properties": {
+       "min": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5
+       },
+       "max": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5
+       }
+      },
+      "additionalProperties": false
+     },
+     "amenities": {
+      "minItems": 1,
+      "maxItems": 9,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "parking",
+        "wifi",
+        "laundry",
+        "restaurant",
+        "room_service",
+        "bar",
+        "non_smoking",
+        "business_center",
+        "pool"
+       ]
+      }
+     },
+     "price": {
+      "type": "object",
+      "properties": {
+       "maxPerRoomNight": {
+        "type": "object",
+        "properties": {
+         "amount": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?$"
+         },
+         "currency": {
+          "type": "string",
+          "enum": [
+           "USD",
+           "CNY"
+          ]
+         }
+        },
+        "required": [
+         "amount",
+         "currency"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "maxPerRoomNight"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   },
+   "sort": {
+    "type": "string",
+    "enum": [
+     "distance",
+     "relevance",
+     "stars_desc",
+     "price_asc",
+     "price_desc"
+    ]
+   },
+   "limit": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 50
+   },
+   "cursor": {
+    "type": "string",
+    "minLength": 1
+   },
+   "locale": {
+    "type": "string",
+    "enum": [
+     "en",
+     "zh"
+    ]
+   },
+   "currency": {
+    "type": "string",
+    "enum": [
+     "USD",
+     "CNY"
+    ]
+   }
+  },
+  "additionalProperties": false
+ },
+ "offers": {
+  "type": "object",
+  "properties": {
+   "hotelIds": {
+    "minItems": 1,
+    "maxItems": 15,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^htl_[0-9A-Za-z]+$"
+    }
+   },
+   "stay": {
+    "type": "object",
+    "properties": {
+     "checkIn": {
+      "type": "string"
+     },
+     "checkOut": {
+      "type": "string"
+     },
+     "rooms": {
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "adults": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 8
+        },
+        "childrenAges": {
+         "maxItems": 4,
+         "type": "array",
+         "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 17
+         }
+        }
+       },
+       "required": [
+        "adults",
+        "childrenAges"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "checkIn",
+     "checkOut",
+     "rooms"
+    ],
+    "additionalProperties": false
+   },
+   "filters": {
+    "type": "object",
+    "properties": {
+     "requireBreakfast": {
+      "type": "boolean"
+     },
+     "requireFreeCancellation": {
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": false
+   },
+   "roomTypeIds": {
+    "minItems": 1,
+    "maxItems": 10,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^rmt_[0-9A-Za-z]+$"
+    }
+   },
+   "limitPerHotel": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 30
+   },
+   "locale": {
+    "type": "string",
+    "enum": [
+     "en",
+     "zh"
+    ]
+   },
+   "currency": {
+    "type": "string",
+    "enum": [
+     "USD",
+     "CNY"
+    ]
+   }
+  },
+  "required": [
+   "hotelIds",
+   "stay"
+  ],
+  "additionalProperties": false
+ },
+ "order": {
+  "type": "object",
+  "properties": {
+   "items": {
+    "minItems": 1,
+    "maxItems": 1,
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "offerId": {
+       "type": "string",
+       "pattern": "^off_[0-9A-Za-z]+$"
+      },
+      "hotel": {
+       "type": "object",
+       "properties": {
+        "rooms": {
+         "minItems": 1,
+         "maxItems": 8,
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "guests": {
+            "minItems": 1,
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "firstName": {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 60
+              },
+              "lastName": {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 60
+              }
+             },
+             "required": [
+              "firstName",
+              "lastName"
+             ],
+             "additionalProperties": false
+            }
+           }
+          },
+          "required": [
+           "guests"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "specialRequests": {
+         "type": "string",
+         "minLength": 0,
+         "maxLength": 500
+        }
+       },
+       "required": [
+        "rooms"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "offerId",
+      "hotel"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "contact": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 119
+     },
+     "email": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 40
+     }
+    },
+    "required": [
+     "name",
+     "email",
+     "phone"
+    ],
+    "additionalProperties": false
+   },
+   "couponCode": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 40
+   }
+  },
+  "required": [
+   "items",
+   "contact"
+  ],
+  "additionalProperties": false
+ },
+ "cancel": {
+  "type": "object",
+  "properties": {
+   "expectedStatus": {
+    "type": "string",
+    "enum": [
+     "awaiting_payment",
+     "confirmed"
+    ]
+   },
+   "maximumPenalty": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d+)?$"
+     },
+     "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+     }
+    },
+    "required": [
+     "amount",
+     "currency"
+    ]
+   }
+  },
+  "required": [
+   "expectedStatus",
+   "maximumPenalty"
+  ],
+  "additionalProperties": false
+ },
+ "pay": {
+  "type": "object",
+  "properties": {
+   "sharedPaymentToken": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 255
+   },
+   "total": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d+)?$"
+     },
+     "currency": {
+      "type": "string",
+      "enum": [
+       "USD"
+      ]
+     }
+    },
+    "required": [
+     "amount",
+     "currency"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "sharedPaymentToken",
+   "total"
+  ],
+  "additionalProperties": false
+ }
+}

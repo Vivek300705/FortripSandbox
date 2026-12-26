@@ -1,0 +1,21 @@
+{
+  "name": "fortrip-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial sample: a local sandbox for the Fortrip hotel API. No stay is booked and no money moves.",
+  "type": "module",
+  "bin": "./index.js",
+  "exports": "./index.js",
+  "license": "MIT",
+  "files": [
+    "index.js",
+    "schemas.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  }
+}
